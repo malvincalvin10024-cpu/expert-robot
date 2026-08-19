@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psych/Soz Altfragen-Trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menü umschalten">☰</button>
+  <div class="brand">
+    <span class="brand-mark">Ψ</span>
+    <span class="brand-text">Psych&nbsp;/&nbsp;Soz <em>Altfragen-Trainer</em></span>
+  </div>
+  <form class="topsearch" id="searchForm" autocomplete="off">
+    <input type="search" id="searchInput" placeholder="Volltextsuche über alle Fragen …" aria-label="Volltextsuche">
+    <button type="submit" class="btn btn-ghost">Suchen</button>
+  </form>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidenav">
+      <button class="navitem" data-nav="themen"><span class="navicon">📚</span>Themenübersicht</button>
+      <button class="navitem" data-nav="stats"><span class="navicon">📊</span>Statistik</button>
+      <button class="navitem" data-nav="bookmarks"><span class="navicon">★</span>Gemerkte Fragen<span class="badge-count" id="bmCount"></span></button>
+      <button class="navitem" data-nav="wiederholung"><span class="navicon">🔁</span>Falsche wiederholen<span class="badge-count" id="wrongCount"></span></button>
+      <button class="navitem" data-nav="suche"><span class="navicon">🔎</span>Suche</button>
+      <button class="navitem" data-nav="einstellungen"><span class="navicon">⚙️</span>Klausuren &amp; Optionen</button>
+    </nav>
+
+    <div class="side-block">
+      <h3>Gesamtfortschritt</h3>
+      <div class="progress" role="img" aria-label="Gesamtfortschritt">
+        <div class="progress-bar"><span class="fill-correct" id="sideFillCorrect"></span><span class="fill-wrong" id="sideFillWrong"></span><span class="fill-txt" id="sideFillTxt"></span></div>
+      </div>
+      <p class="side-stats" id="sideStats"></p>
+    </div>
+
+    <div class="side-block">
+      <h3>Aktive Klausuren</h3>
+      <p class="side-stats" id="sideExams"></p>
+      <button class="btn btn-ghost btn-small" data-nav="einstellungen">Klausuren wählen</button>
+    </div>
+
+    <div class="side-block side-hint">
+      <h3>Tastatur</h3>
+      <ul class="kbd-list">
+        <li><kbd>A</kbd>–<kbd>E</kbd> Antwort wählen</li>
+        <li><kbd>Shift</kbd>+<kbd>A</kbd>–<kbd>E</kbd> Option streichen</li>
+        <li><kbd>Enter</kbd> Bestätigen / Weiter</li>
+        <li><kbd>←</kbd> <kbd>→</kbd> Frage wechseln</li>
+        <li><kbd>M</kbd> Merken (Lesezeichen)</li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="content" id="view" tabindex="-1"></main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel">Abbrechen</button>
+      <button class="btn btn-danger" id="modalConfirm">Zurücksetzen</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
