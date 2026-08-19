@@ -64,3 +64,12 @@ Freitextfragen zählen erst nach dem aktiven Bewegen des Sliders als bewertet.
 Ab einer Selbstbewertung von 6 gilt eine Freitextfrage als „gekonnt“, darunter erscheint sie
 im Wiederholungsmodus. Unbewertete, aber bearbeitete Freitextfragen laufen in den Statistiken
 als „bearbeitet (ohne Wertung)“.
+
+## Einzeldatei-Version
+
+`altfragen-trainer-einzeldatei.html` enthält CSS, App-Logik und alle Fragen eingebettet –
+eine Datei, per Doppelklick startklar, ohne die übrigen Dateien daneben. Sie wird mit
+`python3 build-einzeldatei.py` aus den Quelldateien neu erzeugt.
+
+Hinweis: Der Lernfortschritt liegt im `localStorage` und ist an den Dateipfad gebunden.
+Wer zwischen Einzeldatei und Ordnerversion wechselt, startet dort jeweils bei null.
